@@ -1,0 +1,4 @@
+Identity,SerialNumber,Puk
+alice,YK-00123456,
+bob@contoso.com,YK-00123457,58204936
+"CN=Carol Smith,OU=Users,DC=contoso,DC=com",YK-00123458,
