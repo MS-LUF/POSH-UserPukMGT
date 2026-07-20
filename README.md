@@ -1,8 +1,14 @@
 # POSH-UserPukMGT
 
+## Description
+**Version 0.1.1** (beta version)
+
 A Windows PowerShell module that manages the association between an Active Directory user, a
 crypto device (e.g. YubiKey) serial number, and a PUK — without exposing the PUK in clear text
 except through an explicit, opt-in switch.
+
+(c) 2026 #lucas-cueff.com Distributed under [Artistic Licence 2.0](https://opensource.org/licenses/artistic-license-2.0).
+
 
 ## Key points
 
@@ -95,7 +101,3 @@ Invoke-Pester -Path .\Tests
 Invoke-ScriptAnalyzer -Path .\Public -Recurse
 Invoke-ScriptAnalyzer -Path .\Private -Recurse
 ```
-
-## License
-
-Licensed under the [Artistic License](https://perldoc.perl.org/perlartistic).
