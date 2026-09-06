@@ -20,13 +20,13 @@ Certificate validity (existence in the store, EKU presence) is checked at call t
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `model` | `"FlatFile"` \| `"ActiveDirectory"` | yes | Selects the storage backend. Mutually exclusive — see Architecture.md. |
+| `model` | `"FlatFile"` \| `"ActiveDirectory"` | yes | Selects the storage backend. Mutually exclusive. |
 | `flatFile.path` | string | yes (validated regardless of `model`) | Path to the CMS-encrypted flat-file store. Supports `%ENVVAR%`-style tokens, expanded at load time. Default `%ProgramData%\PWSHPUKMGT\Data\pukdata.json.cms`. |
 | `flatFile.cmsRecipientThumbprint` | string \| null | no | Overrides which certificate encrypts the flat-file store; `null` reuses `certificate.thumbprint`. |
 | `activeDirectory.attributeName` | string | yes | AD user attribute that stores the encrypted `{SerialNumber, Puk}` blob. Default `extensionAttribute15`. |
 | `activeDirectory.maxAttributeValueLength` | positive integer | yes | Pre-flight character-length guard checked before every AD write, so an oversized encoded value fails with a clear error instead of an opaque LDAP constraint-violation. Default `1024`, matching the commonly documented limit for Exchange's `extensionAttribute1-15`. Lower this if a custom attribute has a smaller schema limit. |
 | `activeDirectory.server` | string \| null | no | Explicit domain controller / AD Web Services endpoint. Used only when a cmdlet call doesn't pass its own `-Server` override. `null` falls back to the primary domain controller (PDC emulator) of the current domain — see "Domain controller selection" below. |
-| `activeDirectory.searchBase` | string \| null | no | Restricts the client-side serial-number scan (see Architecture.md) to a subtree. `null` searches the default naming context. |
+| `activeDirectory.searchBase` | string \| null | no | Restricts the client-side serial-number scan to a subtree. `null` searches the default naming context. |
 
 Data files (the flat-file store, log file) deliberately default to a path **outside** the module's
 own install tree (`%ProgramData%`/`%USERPROFILE%`, not the module folder), since the module may be
@@ -107,7 +107,7 @@ every LDAP call made during one cmdlet invocation.
 ```
 
 Note: even in `FlatFile` mode, `certificate` and `activeDirectory` must both still validate — AD is
-always required for identity resolution regardless of hosting model (see Architecture.md), and the
+always required for identity resolution regardless of hosting model, and the
 `activeDirectory` block must be well-formed even though it isn't used for storage.
 
 ## Example: ActiveDirectory hosting model

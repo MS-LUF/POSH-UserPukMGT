@@ -84,7 +84,6 @@ except through an explicit, opt-in switch.
 
 | Document | Covers |
 |---|---|
-| [`Docs/Architecture.md`](Docs/Architecture.md) | Module layering, Mermaid sequence diagrams for the Set/Backup/Restore flows, AD identity resolution, and why the AD serial-number lookup is a client-side scan. |
 | [`Docs/Configuration.md`](Docs/Configuration.md) | Full `config.json` field reference, with a worked example per hosting model. |
 | [`Docs/Security.md`](Docs/Security.md) | Threat model: what's encrypted where, key custody, why AES-CBC+HMAC instead of AES-GCM, certificate prerequisites, tamper detection. |
 | [`Docs/PukPolicy.md`](Docs/PukPolicy.md) | The PUK weakness ruleset, each rule's rationale, and which config knobs tune it. |

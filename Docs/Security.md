@@ -16,7 +16,7 @@ and its contents aren't otherwise protected by a container format the way CMS pr
 flat-file store. The obvious modern choice is AES-GCM — but
 `System.Security.Cryptography.AesGcm` does not exist in .NET Framework at all; it was introduced
 in .NET Core 3.0+. Windows PowerShell 5.1 runs on .NET Framework, and this module has a hard
-requirement to run identically on 5.1 and PowerShell 7+ (`CLAUDE.md`, `README.md`). Using
+requirement to run identically on 5.1 and PowerShell 7+ (`README.md`). Using
 `AesGcm` would silently break on 5.1.
 
 Instead, `Protect-PukAdAttributeValue` / `Unprotect-PukAdAttributeValue` implement
